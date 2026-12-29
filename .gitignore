@@ -1,0 +1,14 @@
+# Dataset, derived inputs, patient-level outputs, and model artifacts
+Data/
+**/Data/
+Output/
+**/Output/
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.npy
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.env

@@ -13,7 +13,7 @@ Research repository associated with the master's thesis:
 
 ## Repository status
 
-This initial release contains the research overview and thesis-reported results. Experiment code, notebooks, model checkpoints, and installation or execution instructions are **not included yet**. The results below describe the thesis experiments; they have not been reproduced from this repository.
+This repository now includes two research notebooks and selected input-preparation and optic-disc remeasurement scripts. It is a **partial research-code release**, not an end-to-end reproduction package. Some preprocessing provenance, cohort exclusions, split generation and correspondence to the thesis tables remain to be verified. No training or full reproduction has been run for this release.
 
 BRSET images and patient-level records are not distributed here. Dataset access is provided separately through PhysioNet.
 
@@ -46,7 +46,16 @@ The data are strongly imbalanced toward the Normal class. Macro-F1 is therefore 
 
 Obtain the dataset directly from the [official PhysioNet project](https://physionet.org/content/brazilian-ophthalmological/). Access requires PhysioNet credentialing, the required training, and acceptance of the applicable data use agreement, as described on that page.
 
-This repository does not grant access to BRSET or replace its access conditions. The [PhysioNet data use agreement](https://physionet.org/content/brazilian-ophthalmological/view-dua/1.0.1/) includes a requirement to share the code used to produce openly disseminated results. The present README documents the study; the experiment code remains to be released.
+This repository does not grant access to BRSET or replace its access conditions. The [PhysioNet data use agreement](https://physionet.org/content/brazilian-ophthalmological/view-dua/1.0.1/) includes a requirement to share the code used to produce openly disseminated results. Some related research code is now available here, but the exact code for every thesis result has not been established.
+
+## Included research code and limitations
+
+- [Input preprocessing comparison notebook](Code/3.%20preprocessing_comparison/ConvNeXtV2_Raw_Preprocessed_PreprocessedOD_3Fold_896.ipynb): compares raw 896 × 896, preprocessed 896 × 896, and preprocessed images with an additional optic-disc crop. The raw 896 comparison is **not** the 224 × 224 thesis baseline. Its inputs include previously prepared NPZ images, image/patient manifests, optic-disc coordinates, and a patient split CSV that are not supplied here.
+- [Optic-disc, vessel and features experiment notebook](Code/2.%20abligation/ConvNeXtV2_Fundus_OD_Probability_Features_3Fold_896.ipynb): tests four combinations including optic-disc crops and vessel probability maps. These four combinations differ from the thesis's three vascular-fusion conditions; do not treat it as an exact reproduction of Table 7. The working directory must be the notebook's own directory; its machine-specific path was changed to the current working directory for this release.
+- [Input-generation scripts](Code/etc/Extraction_Preprocessing/Multiview_Input_Generation/): include retinal normalization, preparation, and vessel probability export scripts. Their exact provenance relative to every thesis result has not been confirmed. The included example configuration uses a placeholder project path and omits the original case-specific exclusion IDs; it cannot reproduce the exact study cohort as-is. Review inputs and configure paths before use.
+- [AutoMorph optic-disc remeasurement scripts](Code/etc/Extraction_Preprocessing/ODfix/): use an existing AutoMorphalyzer installation and previously generated M0/M2 outputs; the runner does not perform the initial segmentation. Its original machine-specific project path was changed to the current working directory. Provide `--project-root` and `--automorph-dir` as needed. The local AutoMorphalyzer checkout used [this upstream repository](https://github.com/jaburke166/AutoMorphalyzer) with HEAD `e68843e2d3bc7f8585b6db34e29e2dfae68c7545`; the working tree may contain local modifications. Its Apache 2.0 license is included alongside these scripts. Check the origin and terms of any model weights separately.
+
+The notebook cell outputs are removed to avoid redistributing restricted images or patient-level records. The repository excludes data, derived images, individual prediction files and checkpoints. The original dependencies lists are included, but package versions are not fully fixed. No code for the thesis's repeated Kruskal–Wallis test or verified 224 × 224 baseline is included; neither the relevant model-to-table mapping nor a complete end-to-end pipeline has been validated.
 
 ## Methods
 
@@ -127,7 +136,7 @@ The main finding is that group differences in vascular measurements do not neces
 
 ## Reproducibility and limitations
 
-The current release provides documentation only. Reproducing the experiments will require the experiment code, dependency versions, preprocessing settings, and patient-split procedure, together with independently authorized access to BRSET. No runnable command or installation procedure is provided in this initial release.
+This release is incomplete: reproduction requires independently authorized BRSET access, the input manifests and patient-split procedure, the exact preprocessing provenance, third-party model weights, and a verified software environment. The included notebooks and scripts were not executed for this release. See the code notes below before attempting to run them.
 
 Important limits of these results are:
 
@@ -156,4 +165,5 @@ BRSET and third-party software retain their own licenses and terms. No repositor
 
 일부 혈관 정량지표에서는 집단 간 차이가 관찰되었으나, 혈관 정보를 추가한 모델에서 fold에 따른 일관된 성능 향상은 확인되지 않았습니다. 반면 전처리와 896 x 896 입력을 함께 적용한 ConvNeXt V2-Large 모델은 논문에서 Accuracy 0.98, Macro-F1 0.85, MCC 0.81을 기록하였습니다. 평가는 BRSET 내부 환자 단위 3-fold 교차검증이며, 전처리와 해상도의 개별 효과를 분리한 결과는 아닙니다.
 
-현재 공개된 내용은 연구 소개 문서이며, 실험 코드와 실행 환경은 아직 포함되어 있지 않습니다. BRSET 원본 이미지와 환자 단위 자료는 제공하지 않으며, 데이터는 PhysioNet의 승인 절차를 통해 별도로 확보해야 합니다.
+현재 두 연구 노트북과 일부 전처리·AutoMorph 수정 코드를 공개했으며, 논문의 모든 결과를 처음부터 재현하는 패키지는 아직 아닙니다. BRSET 원본 이미지와 환자 단위 자료는 제공하지 않으며, 데이터는 PhysioNet의 승인 절차를 통해 별도로 확보해야 합니다.
+
